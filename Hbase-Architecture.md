@@ -12,14 +12,14 @@ Besides these three main components, Hbase also has DataNodes and NameNodes:
 
 * **NameNode** maintains metadata information for all the physical data blocks that comprise the files.
 
-<img src="/ignacio-alorre/HBase/blob/master/_Images/HbaseArch1.png" alt="HbaseArch1" width="400"/>
+<img src="/ignacio-alorre/HBase/blob/master/_Images/HbaseArch1.png" alt="HbaseArch1" width="600"/>
 
 
 ### Regions
 
 HBase Tables are divided horizontally (by row key range) into ```Regions```. A ```Region``` contains all rows in the table between the ```Region’s``` start key and end key. ```Regions``` are assigned to the nodes in the cluster. This nodes are named called ```Region Servers``` and serve data for reads and writes. A ```Region Server``` can serve about 1,000 regions.
 
-<img src="/ignacio-alorre/HBase/blob/master/_Images/HbaseArch2.png" alt="HbaseArch2" width="400"/>
+<img src="/ignacio-alorre/HBase/blob/master/_Images/HbaseArch2.png" alt="HbaseArch2" width="600"/>
 
 ### HBase HMaster
 
