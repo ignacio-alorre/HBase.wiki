@@ -1,6 +1,3 @@
-** This part may be redundant
-Apache HBase is suitable for use cases where you need real time and random read/write access to huge volumes of data. As HBase runs on top of HDFS, the performance is also dependent on the hardware support. We need to provide sufficient number of nodes (minimum 5) to get a better performance.
-**
 As a NoSQL DB, HBase offers lot of good functionalities, but it is still not a ‘Fit for All’ solution. Following are some of the key areas to be considered before finalizing HBase for your application.
 
 ### Data volume
@@ -36,8 +33,10 @@ Things to add somewhere:
 
 H Base is being widely used by corporations for its high throughput and low input/output latency. H Base cannot work as a replacement for the SQL database but it is perfectly possible to have an SQL layer on top of H Base to integrate it with the various business intelligence and analytics tools.
 
-
 HBase is a column-oriented NoSQL solution well-suited for use cases where improved flexibility, great performance, big data and horizontal scaling are the common themes/requirements. HBase is a CP system which guarantees consistency of data, but is not highly available like AP systems.
+
+
+Apache HBase is suitable for use cases where you need real time and random read/write access to huge volumes of data. As HBase runs on top of HDFS, the performance is also dependent on the hardware support. We need to provide sufficient number of nodes (minimum 5) to get a better performance.
 
 #################################################################
 
