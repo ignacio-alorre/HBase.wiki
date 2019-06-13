@@ -12,14 +12,14 @@ Besides these three main components, Hbase also has DataNodes and NameNodes:
 
 * **NameNode** maintains metadata information for all the physical data blocks that comprise the files.
 
-<img src="/ignacio-alorre/HBase/blob/master/_Images/HbaseArch1.png" alt="HbaseArch1" width="600"/>
+<img src="/ignacio-alorre/HBase/blob/master/_Images/HbaseArch1.png" alt="HbaseArch1" width="800"/>
 
 
 ### Regions
 
 HBase Tables are divided horizontally (by row key range) into ```Regions```. A ```Region``` contains all rows in the table between the ```Region’s``` start key and end key. ```Regions``` are assigned to the nodes in the cluster. This nodes are named called ```Region Servers``` and serve data for reads and writes. A ```Region Server``` can serve about 1,000 regions.
 
-<img src="/ignacio-alorre/HBase/blob/master/_Images/HbaseArch2.png" alt="HbaseArch2" width="600"/>
+<img src="/ignacio-alorre/HBase/blob/master/_Images/HbaseArch2.png" alt="HbaseArch2" width="800"/>
 
 ### HBase HMaster
 
@@ -34,20 +34,20 @@ A master is responsible for:
 
     * Interface for creating, deleting and updating tables
 
-<img src="/ignacio-alorre/HBase/blob/master/_Images/HbaseArch3.png" alt="HbaseArch3" width="600"/>
+<img src="/ignacio-alorre/HBase/blob/master/_Images/HbaseArch3.png" alt="HbaseArch3" width="800"/>
 
 ### ZooKeeper: The Coordinator
 
 HBase uses ```ZooKeeper``` as a distributed coordination service to maintain server state in the cluster. The ```Zookeeper``` keeps track of which servers are alive and available, and provides server failure notification. ```Zookeeper``` uses consensus to guarantee common shared state.
 
-<img src="/ignacio-alorre/HBase/blob/master/_Images/HbaseArch4.png" alt="HbaseArch4" width="600"/>
+<img src="/ignacio-alorre/HBase/blob/master/_Images/HbaseArch4.png" alt="HbaseArch4" width="800"/>
 
 
 ### How the Components Work Together
 
 Zookeeper is used to coordinate and share state information among members of a distributed system. ```Region Servers``` and the active ```HMaster``` connect through a session with the ```ZooKeeper```. The ```ZooKeeper``` maintains ephemeral nodes for active sessions via heartbeats.
 
-<img src="/ignacio-alorre/HBase/blob/master/_Images/HbaseArch5.png" alt="HbaseArch5" width="600"/>
+<img src="/ignacio-alorre/HBase/blob/master/_Images/HbaseArch5.png" alt="HbaseArch5" width="800"/>
 
 Each ```Region Server``` creates an ephemeral node. 
 The ```HMaster``` monitors these nodes to discover available ```Region Servers```, and look for failures in these nodes.
