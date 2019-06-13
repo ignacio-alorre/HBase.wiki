@@ -4,10 +4,10 @@ There is a special HBase Catalog table called the ```META Table```, which holds 
 
 This is what happens the first time a client reads or writes to HBase:
 
-  1- The client gets the ```Region Server``` that hosts the ```META Table``` from ```ZooKeeper```.
-  2- The client will query the ```META Table``` to get the ```Region Server``` corresponding to the row key he wants to 
+  1. The client gets the ```Region Server``` that hosts the ```META Table``` from ```ZooKeeper```.
+  2. The client will query the ```META Table``` to get the ```Region Server``` corresponding to the row key he wants to 
        access. The client retrieves this information along with the ```META Table``` location.
-  3- It will get the Row from the corresponding ```Region Server```.
+  3. It will get the Row from the corresponding ```Region Server```.
 
 For **future reads**, the client uses the **cache** to retrieve the **META Table** location and previously read row keys. Over time, it **doesn't** need to **query** the **META Table**, **unless** there is a **miss** due to a **region** has been **moved**; then it will re-query and update the cache.
 
