@@ -151,5 +151,68 @@ Column families comprise the basic unit of physical storage in Hbase to which fe
 
 Rowkey is defined by the application. As the combined key is prefixed by the rowkey, it enables the application to define the desired sort order. It also allows logical grouping of cells and make sure that all cells with the same rowkey are co-located on the same server.
 
+## 10- How will you design or modify a schema in HBase programatically?
 
+HBase schema can be created or updated using the Apache HBase shell or using the Admin JAVA API. Basically modifying the Schema means include a new Column Family. Before applying the modifications it is required to disable the table first.
+
+## 11- What are the filters are available in Apache HBase?
+
+* **ColumnPrefixFilter**: takes a single argument, a column prefix. It returns only those key-values present in a column that starts with the specified column prefix.
+
+* **TimestampsFilter**: takes a list of timestamps. It returns those key-values whose timestamps match any of the specified timestamps.
+
+* **PageFilter**: takes one argument, a page size. It returns page size, number of rows from the table.
+
+* **MultipleColumnPrefixFilter**: takes a list of column prefixes. It returns key-values that are present in a column that starts with any of the specified column prefixes.
+
+* **ColumnPaginationFilter**: takes two arguments, a limit and an offset. It returns limit number of columns after offset number of columns. It does this for all the rows.
+
+* **SingleColumnValueFilter**: takes a column family, a qualifier, a comparison operator and a comparator. If the specified column is not found, all the columns of that row will be emitted. If the column is found and the comparison with the comparator returns true, all the columns of the row will be emitted.
+
+* **RowFilter**: takes a comparison operator and a comparator. It compares each row key with the comparator using the comparison operator and if the comparison returns true, it returns all the key-values in that row.
+
+* **QualifierFilter**: takes a comparison operator and a comparator. It compares each qualifier name with the comparator using the comparison operator and if the comparison returns true, it returns all the key-values in that column.
+
+* **ColumnRangeFilter**: takes either minColumn, maxColumn, or both. Returns only those keys with columns that are between minColumn and maxColumn. It also takes two boolean variables to indicate whether to include the minColumn and maxColumn or not. If you don’t want to set the minColumn or the maxColumn, you can pass in an empty argument.
+
+* **ValueFilter**: takes a comparison operator and a comparator. It compares each value with the comparator using the compare operator and if the comparison returns true, it returns that key-value.
+
+* **PrefixFilter**: takes a single argument, a prefix of a row key. It returns only those key-values present in a row that start with the specified row prefix.
+
+* **SingleColumnValueExcludeFilter**: takes the same arguments and behaves same as SingleColumnValueFilter. However, if the column is found and the condition passes, all the columns of the row will be omitted except for the tested column value.
+
+* **ColumnCountGetFilter**: takes one argument, a limit. It returns the first limit number of columns in the table.
+
+* **InclusiveStopFilter**: takes one argument, a row key on which to stop scanning. It returns all key-values present in rows up to and including the specified row.
+
+* **DependentColumnFilter**: takes two arguments required arguments, a family and a qualifier. It tries to locate this column in each row and returns all key-values in that row that have the same timestamp.
+
+* **FirstKeyOnlyFilter**: takes no arguments. Returns the key portion of the first key-value pair.
+
+* **KeyOnlyFilter**: takes no arguments. Returns the key portion of each key-value pair.
+
+* **FamilyFilter**: takes a comparison operator and comparator. It compares each family name with the comparator using the comparison operator and if the comparison returns true, it returns all the key-values in that family.
+
+* **CustomFilter**: You can create a custom filter by implementing the Filter class.
+
+## 12- How do we back up a HBase cluster?
+
+There are two broad strategies for performing HBase backups:
+
+**Full Shutdown Backup**
+
+Some environments can tolerate a periodic full shutdown of their HBase cluster, for example, if it is being used as a back-end process and not serving front-end webpages.
+
+* **Stop HBase**: Stop the HBase services first.
+
+* **Distcp**: Distcp could be used to either copy the contents of the HBase directory in HDFS to either the same cluster in another directory, or to a different cluster.
+
+* **Restore**: The backup of the HBase directory from HDFS is copied onto the ‘real’ HBase directory via distcp. The act of copying these files, creates new HDFS metadata, which is why a restore of the NameNode edits from the time of the HBase backup isn’t required for this kind of restore, because it’s a restore (via distcp) of a specific HDFS directory (i.e., the HBase part) not the entire HDFS file-system.
+
+**Live Cluster Backup**
+
+The environments which cannot handle downtime uses Live Cluster Backup.
+
+* **CopyTable**: Copy table utility could either be used to copy data from one table to another on the same cluster, or to copy data to another table on another cluster.
+* **Export**: Export approach dumps the content of a table to HDFS on the same cluster.
 
